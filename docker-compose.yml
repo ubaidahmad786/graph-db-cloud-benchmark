@@ -1,0 +1,70 @@
+version: '3.8'
+
+services:
+  neo4j:
+    image: neo4j:5.18.0-community
+    container_name: benchmark-neo4j
+    ports:
+      - "7687:7687"
+      - "7474:7474"
+    environment:
+      - NEO4J_AUTH=neo4j/password
+      # Strict internal JVM memory limits to prevent OOM termination within the 256MB container
+      - NEO4J_server_memory_heap_initial__size=128m
+      - NEO4J_server_memory_heap_max__size=128m
+      - NEO4J_server_memory_pagecache_size=64m
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 256M
+    restart: unless-stopped
+
+  memgraph:
+    image: memgraph/memgraph:latest
+    container_name: benchmark-memgraph
+    ports:
+      - "7688:7687"
+      - "7475:7474"
+    # Memgraph memory allocation limit (in megabytes)
+    command: ["--memory-limit=256"]
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 256M
+    restart: unless-stopped
+
+  falkordb:
+    image: falkordb/falkordb:latest
+    container_name: benchmark-falkordb
+    ports:
+      - "6379:6379"
+    # FalkorDB / Redis max memory limits
+    command: ["--maxmemory", "192mb", "--maxmemory-policy", "noeviction"]
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 256M
+    restart: unless-stopped
+
+  arangodb:
+    image: arangodb:3.11.8
+    container_name: benchmark-arangodb
+    ports:
+      - "8529:8529"
+    environment:
+      - ARANGO_NO_AUTH=1
+    # Restrict RocksDB storage engine caches to fit within 256MB memory
+    command: [
+      "arangod",
+      "--rocksdb.block-cache-size=64MB",
+      "--rocksdb.total-write-buffer-size=64MB"
+    ]
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 256M
+    restart: unless-stopped
