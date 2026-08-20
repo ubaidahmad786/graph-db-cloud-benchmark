@@ -81,20 +81,20 @@ Benchmarks were run after a robust **warm-up phase** (200 random queries) to loa
 
 ### 6.1 Ingestion Throughput
 Shows the speed of writing nodes and connecting relationships. In-memory platforms like FalkorDB and Memgraph lead in relationship creation.
-![Ingestion Throughput](results/ingest_throughput.png)
+![Ingestion Throughput](./results/ingest_throughput.png)
 
 ### 6.2 Point Lookups (Indexed vs. Unindexed)
 Demonstrates the impact of query planning. When searching by an unindexed property, databases like ArangoDB and CognoDB must scan collections or node records, increasing latency significantly.
-![Point Lookup Latency](results/lookup_comparison.png)
+![Point Lookup Latency](./results/lookup_comparison.png)
 
 ### 6.3 Multi-Hop Traversal Latency
 As the hop-depth increases from 1 to 3, the latency grows exponentially. Note how Memgraph and FalkorDB maintain stable low latencies at 3 hops, while ArangoDB and CognoDB face steep performance cliffs due to RocksDB page misses and cloud-network hops.
-![Traversal Latencies p50](results/traversals_p50_ms.png)
-![Traversal Latencies p95](results/traversals_p95_ms.png)
+![Traversal Latencies p50](./results/traversals_p50_ms.png)
+![Traversal Latencies p95](./results/traversals_p95_ms.png)
 
 ### 6.4 Mixed Workload Scalability
 Measures aggregate throughput (QPS) of concurrent clients performing 90% reads and 10% writes. Because of the strict 0.5 CPU cap, scaling from 10 to 40 clients results in resource contention and plateaus throughput.
-![Concurrent Throughput Sweep](results/concurrent_throughput.png)
+![Concurrent Throughput Sweep](./results/concurrent_throughput.png)
 
 ---
 
